@@ -1,0 +1,6 @@
+---
+// The one target action: a real tel: link. variant: primary (crimson), outline, light (white on crimson/night).
+interface Props { href?: string; variant?: "primary" | "outline" | "light"; size?: "lg" | "md"; rec?: string; class?: string; }
+const { href = "tel:+380800352642", variant = "primary", size = "lg", rec, class: cls } = Astro.props;
+---
+<a href={href} class:list={["btn", `btn--${variant}`, `btn--${size}`, cls]} data-rec={rec}><slot /></a>

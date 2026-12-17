@@ -1,0 +1,9 @@
+---
+// Client logo (downloaded from the current site into public/img, see design/demo-notes.md). Always leads to #top.
+interface Props { class?: string; }
+import logo from "../assets/logo.svg";
+const { class: cls } = Astro.props;
+---
+<a href="#top" class:list={["logo", cls]} aria-label="Atmosfera — на початок сторінки">
+  <img src={logo.src} width="116" height="27" alt="Atmosfera" />
+</a>

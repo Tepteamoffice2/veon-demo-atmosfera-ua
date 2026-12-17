@@ -1,0 +1,38 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { NOTE } from "../data/site";
+const referral = [
+  { range: "до 30 кВт", reward: "5 500 грн" },
+  { range: "30–50 кВт", reward: "10 000 грн" },
+  { range: "50–100 кВт", reward: "1% від вартості станції" },
+  { range: "понад 100 кВт", reward: "2% від вартості станції" },
+];
+---
+<Section id="partners" class="sec sec--partners">
+  <div class="wrap">
+    <span class="bus" data-line aria-hidden="true"></span>
+    <h2 class="sec-title">Інсталяторам і партнерам</h2>
+    <div class="partners__cols">
+      <div class="partners__program">
+        <h3 class="mini-title">Партнерська програма</h3>
+        <p>Для інсталяторів: ліди, навчання і техпідтримка 24/7. Навчання проходить в Atmosfera Academy.</p>
+        <p class="partners__links">
+          <FutureLink note={NOTE}>Партнерам</FutureLink>
+          <FutureLink note={NOTE}>Atmosfera Academy</FutureLink>
+        </p>
+        <div class="btn-row partners__action">
+          <CallButton variant="outline">Стати партнером</CallButton>
+        </div>
+      </div>
+      <div>
+        <h3 class="mini-title">Реферальна програма</h3>
+        <p class="partners__hint">Винагорода за рекомендацію, залежно від потужності станції:</p>
+        <dl class="referral">
+          {referral.map((r) => <div><dt class="tnum">{r.range}</dt><dd class="tnum">{r.reward}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,43 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { anchors, phoneFree, phoneCity, email, NOTE } from "../data/site";
+---
+<header class="site-header" data-header>
+  <div class="site-header__in">
+    <Logo class="site-header__logo" />
+    <nav class="site-nav" aria-label="Розділи головної">
+      <ul>
+        {anchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__call">
+      <a class="site-header__phone" href={phoneFree.href} data-rec="S-R015"><span class="tnum">{phoneFree.label}</span><span class="site-header__free">безкоштовно</span></a>
+      <a class="btn btn--primary btn--md site-header__btn" href={phoneFree.href} data-rec="W-R001"><span class="site-header__btn-long">Подзвонити</span><span class="site-header__btn-short">Дзвінок</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>Меню</button>
+    </div>
+  </div>
+  <div class="site-menu" id="site-menu" data-menu hidden>
+    <div class="site-menu__in">
+      <div class="site-menu__top">
+        <Logo />
+        <button class="menu-btn" type="button" data-menu-close>Закрити</button>
+      </div>
+      <nav aria-label="Меню">
+        <ul class="site-menu__list">
+          {anchors.map((a) => <li><a href={a.href} data-menu-link>{a.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="site-menu__contacts">
+        <a href={phoneFree.href} class="site-menu__phone tnum">{phoneFree.label}</a>
+        <span class="site-menu__hint">безкоштовно</span>
+        <a href={phoneCity.href} class="tnum">{phoneCity.label}</a>
+        <a href={email.href}>{email.label}</a>
+      </div>
+      <p class="site-menu__future">
+        <FutureLink note={NOTE}>Калькулятор вартості</FutureLink>
+        <FutureLink note={NOTE}>UA / RU</FutureLink>
+      </p>
+    </div>
+  </div>
+</header>

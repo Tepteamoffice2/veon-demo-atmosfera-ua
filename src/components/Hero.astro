@@ -1,0 +1,44 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import { phoneFree } from "../data/site";
+const h1 = "Сонячні електростанції та накопичення енергії під ключ — для дому і бізнесу";
+---
+<Section id="hero" class="hero" rec="W-R001">
+  <div class="wrap hero__wrap">
+    <span class="hero__bus" aria-hidden="true"></span>
+    <div class="hero__grid">
+      <div class="hero__text">
+        <h1 class="hero__title" data-rec="W-R010">{h1}</h1>
+        <p class="hero__lead">Atmosfera — оператор сонячної енергетики: проєктуємо, монтуємо, обслуговуємо і допомагаємо профінансувати станцію.</p>
+        <div class="hero__actions">
+          <CallButton rec="W-R001" class="hero__cta"><span>Подзвонити безкоштовно</span><span class="btn__sep" aria-hidden="true">·</span><span class="tnum">{phoneFree.label}</span></CallButton>
+        </div>
+      </div>
+      <figure class="scheme" aria-labelledby="scheme-cap">
+        <figcaption id="scheme-cap" class="visually-hidden">Схема системи: сонце, панелі, накопичувач, розетка вашого дому чи бізнесу</figcaption>
+        <span class="scheme__line" aria-hidden="true"></span>
+        <ol class="scheme__nodes">
+          <li class="scheme__node scheme__node--sun"><span class="scheme__label">Сонце</span><span class="scheme__role">джерело</span></li>
+          <li class="scheme__node"><span class="scheme__label">Панелі</span><span class="scheme__role">генерація</span></li>
+          <li class="scheme__node"><a class="scheme__label scheme__link" href="#storage">Накопичувач</a><span class="scheme__role">резерв, коли вимикають світло</span></li>
+          <li class="scheme__node scheme__node--end"><span class="scheme__label">Розетка</span><span class="scheme__role">ваш дім чи бізнес</span></li>
+        </ol>
+      </figure>
+    </div>
+    <nav class="terminals" aria-label="Оберіть напрям" data-rec="W-R001">
+      <span class="terminals__wire" aria-hidden="true"></span>
+      <a class="terminal" href="#home">
+        <span class="terminal__title">Для дому <span class="terminal__arrow" aria-hidden="true"><span class="terminal__tick"></span>→</span></span>
+        <span class="terminal__facts"><span>3, 5, 10 кВт</span><span>квартира, будинок, дача</span></span>
+      </a>
+      <div class="terminal-group">
+        <a class="terminal" href="#business">
+          <span class="terminal__title">Для бізнесу <span class="terminal__arrow" aria-hidden="true"><span class="terminal__tick"></span>→</span></span>
+          <span class="terminal__facts"><span>100 кВт – 1 МВт</span><span>накопичення, оренда</span></span>
+        </a>
+        <a class="tap" href="#finance">Оплата і Net billing</a>
+      </div>
+    </nav>
+  </div>
+</Section>

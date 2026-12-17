@@ -1,0 +1,19 @@
+---
+import Section from "./Section.astro";
+import { phoneFree, phoneCity, email, address } from "../data/site";
+---
+<Section id="contacts" class="sec sec--contacts">
+  <div class="wrap">
+    <div class="contacts__top">
+      <span class="bus bus--end" data-line aria-hidden="true"></span>
+      <h2 class="sec-title">Подзвоніть — розрахуємо вашу станцію</h2>
+      <a class="contacts__phone tnum" href={phoneFree.href}>{phoneFree.label}</a>
+    </div>
+    <p class="contacts__free">Безкоштовна лінія</p>
+    <dl class="contacts__list">
+      <div><dt>Телефон і факс</dt><dd><a class="text-link tnum" href={phoneCity.href}>{phoneCity.label}</a></dd></div>
+      <div><dt>Пошта</dt><dd><a class="text-link" href={email.href}>{email.label}</a></dd></div>
+      <div><dt>Головний офіс</dt><dd><address>{address.label}</address><a class="text-link" href={address.map} target="_blank" rel="noopener">Відкрити на карті</a></dd></div>
+    </dl>
+  </div>
+</Section>

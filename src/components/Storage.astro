@@ -1,0 +1,45 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { NOTE } from "../data/site";
+import { Picture } from "astro:assets";
+import uzeHuawei from "../assets/photos/uze-huawei.jpg";
+---
+<Section id="storage" class="sec sec--storage on-dark">
+  <div class="wrap">
+    <span class="bus bus--dashed" data-line aria-hidden="true"></span>
+    <h2 class="sec-title">Накопичення енергії для бізнесу: Huawei і Kstar</h2>
+    <p class="sec-lead">Установки збереження енергії (УЗЕ) дають об'єкту резерв, коли мережу вимикають. Проєктуємо й монтуємо УЗЕ з 2020 року.</p>
+    <div class="storage__body">
+    <figure class="photo photo--portrait storage__photo">
+      <Picture src={uzeHuawei} formats={["avif", "webp"]} widths={[320, 460]} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 100vw" alt="Шафа установки збереження енергії Huawei на опорах серед засніжених ялин" loading="lazy" decoding="async" />
+    </figure>
+    <div class="halves">
+      <article class="half">
+        <h3 class="half__name">Huawei</h3>
+        <p>Комерційні системи накопичення енергії для бізнесу.</p>
+        <FutureLink note={NOTE}>Детальніше про системи Huawei</FutureLink>
+      </article>
+      <article class="half">
+        <h3 class="half__name">Kstar</h3>
+        <p>УЗЕ Kstar (ESS) для виробництв, бізнес-центрів, магазинів і агробізнесу.</p>
+        <FutureLink note={NOTE}>Детальніше про УЗЕ Kstar</FutureLink>
+      </article>
+    </div>
+    </div>
+    <details class="params">
+      <summary class="params__summary">Параметри</summary>
+      <dl class="params__list">
+        <div><dt>Ємність</dt><dd class="tnum">від ~5 до 20+ кВт·год</dd></div>
+        <div><dt>Ресурс</dt><dd class="tnum">6 000+ циклів</dd></div>
+        <div><dt>Гарантія на АКБ</dt><dd class="tnum">10 років</dd></div>
+        <div><dt>Досвід</dt><dd>проєктуємо й монтуємо УЗЕ з 2020 року</dd></div>
+      </dl>
+      <p class="params__note">Конфігурацію підбираємо під об'єкт і його навантаження.</p>
+    </details>
+    <div class="btn-row sec-actions">
+      <CallButton variant="light">Підібрати УЗЕ</CallButton>
+    </div>
+  </div>
+</Section>

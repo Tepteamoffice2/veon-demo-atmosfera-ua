@@ -1,0 +1,39 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { anchors, futurePages, phoneFree, phoneCity, email, address, legalName, socials, NOTE } from "../data/site";
+---
+<footer class="site-footer">
+  <div class="site-footer__in">
+    <div class="site-footer__brand">
+      <Logo />
+      <p>Оператор сонячної енергетики</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Розділи головної (підвал)">
+      <h2 class="site-footer__h">Розділи</h2>
+      <ul>{anchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}</ul>
+    </nav>
+    <div class="site-footer__col">
+      <h2 class="site-footer__h">Сторінки</h2>
+      <ul>
+        {futurePages.map((p) => <li><FutureLink note={NOTE}>{p}</FutureLink></li>)}
+        <li><FutureLink note={NOTE}>Російська версія</FutureLink></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__h">Контакти</h2>
+      <ul>
+        <li><a class="tnum" href={phoneFree.href}>{phoneFree.label}</a> <span class="site-footer__muted">безкоштовно</span></li>
+        <li><a class="tnum" href={phoneCity.href}>{phoneCity.label}</a></li>
+        <li><a href={email.href}>{email.label}</a></li>
+        <li class="site-footer__muted">{address.full}</li>
+      </ul>
+      <ul class="site-footer__social" aria-label="Соцмережі">
+        {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p>© Atmosfera · {legalName}</p>
+  </div>
+</footer>

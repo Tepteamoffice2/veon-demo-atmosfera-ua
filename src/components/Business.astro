@@ -1,0 +1,45 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { NOTE, phoneFree, phoneCity } from "../data/site";
+import { Picture } from "astro:assets";
+import roof from "../assets/photos/ses-business-roof.jpg";
+const powers = ["100 кВт", "300 кВт", "500 кВт", "1 МВт"];
+const objects = ["Виробництва", "Бізнес-центри й офіси", "Магазини й ТЦ", "Агробізнес"];
+---
+<Section id="business" class="sec sec--business">
+  <div class="wrap">
+    <span class="bus" data-line aria-hidden="true"></span>
+    <h2 class="sec-title">Для бізнесу: від 100 кВт до 1 МВт</h2>
+    <p class="sec-lead">Проєктуємо, монтуємо й обслуговуємо сонячні електростанції для підприємств. Станцію розраховуємо під споживання вашого об'єкта.</p>
+    <ul class="powers" aria-label="Потужності станцій для бізнесу">
+      {powers.map((p, i) => <li class={`powers__item powers__item--${i + 1} tnum`}>{p}</li>)}
+    </ul>
+    <figure class="photo photo--wide business__photo">
+      <Picture src={roof} formats={["avif", "webp"]} widths={[640, 960, 1280]} sizes="(min-width: 1280px) 1170px, 92vw" alt="Сонячні панелі на плоскому даху комерційної будівлі з синім фасадом" loading="lazy" decoding="async" />
+    </figure>
+    <div class="business__cols">
+      <div>
+        <h3 class="mini-title">Для яких об'єктів</h3>
+        <ul class="objects">
+          {objects.map((o) => <li>{o}</li>)}
+        </ul>
+      </div>
+      <div class="payback">
+        <h3 class="mini-title">Окупність інвестицій</h3>
+        <p class="payback__value tnum">3–4 роки</p>
+        <p class="payback__note">За оцінкою компанії. Точний строк залежить від об'єкта і рахуємо його в проєкті.</p>
+        <p class="payback__links">
+          <a class="text-link" href="#finance">Оренда без авансу</a>
+          <a class="text-link" href="#finance">Кредит для бізнесу</a>
+        </p>
+      </div>
+    </div>
+    <div class="btn-row sec-actions">
+      <CallButton href={phoneFree.href}><span>Подзвонити безкоштовно</span><span class="btn__sep" aria-hidden="true">·</span><span class="tnum">{phoneFree.label}</span></CallButton>
+      <CallButton href={phoneCity.href} variant="outline"><span class="tnum">{phoneCity.label}</span></CallButton>
+      <FutureLink note={NOTE}>Детальніше про СЕС для бізнесу</FutureLink>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,43 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { NOTE } from "../data/site";
+
+const situations = [
+  { id: "off", tab: "Вимикають світло", name: "Гібридна СЕС", power: "3 / 5 / 10 кВт", text: "Працює від сонця й мережі, а коли світло вимикають, будинок живиться від акумуляторів.", more: "Детальніше про гібридні СЕС" },
+  { id: "grid", tab: "Немає мережі", name: "Автономна СЕС", power: "3 / 5 / 10 кВт", text: "Для заміського будинку, віддаленої дачі чи ферми, куди мережа не доходить.", more: "Детальніше про автономні СЕС" },
+  { id: "bills", tab: "Хочу менші рахунки", name: "Мережева СЕС", power: "3 / 5 / 10 кВт", text: "Станція працює разом із мережею: частину споживання будинку покриває сонце, тож рахунки за електроенергію менші.", more: "Детальніше про мережеві СЕС" },
+  { id: "flat", tab: "Квартира", name: "Резервне живлення оселі", power: "", text: "Для квартири чи будинку: світло під час відключень навіть там, де немає власного даху під панелі.", more: "Детальніше про резервне живлення" },
+];
+---
+<Section id="home" class="sec sec--home" rec="W-R005">
+  <div class="wrap">
+    <span class="bus" data-line aria-hidden="true"></span>
+    <h2 class="sec-title">Для дому: оберіть свою ситуацію</h2>
+    <p class="sec-lead">Тип станції залежить від того, що вам потрібно: резерв, автономія чи економія. Почніть із ситуації, а потужність підкажемо по телефону.</p>
+    <div class="situations" data-situations data-rec="W-R005">
+      <div class="situations__list" role="tablist" aria-label="Ваша ситуація">
+        {situations.map((s, i) => (
+          <button class="situations__tab" type="button" role="tab" id={`tab-${s.id}`} aria-controls={`sit-${s.id}`} aria-selected={i === 0 ? "true" : "false"}>{s.tab}</button>
+        ))}
+        <span class="situations__wire" data-wire aria-hidden="true"></span>
+      </div>
+      <div class="situations__panels">
+        {situations.map((s) => (
+          <div class="answer" role="tabpanel" id={`sit-${s.id}`} aria-labelledby={`tab-${s.id}`}>
+            <h3 class="answer__name">{s.name}</h3>
+            {s.power ? <p class="answer__power tnum">{s.power}</p> : <p class="answer__power answer__power--text">Квартира або будинок</p>}
+            <p class="answer__text">{s.text}</p>
+            <p class="answer__price">Ціну розраховуємо під ваш будинок. Дзвінок безкоштовний.</p>
+            <p class="answer__finance"><a class="text-link" href="#finance">Кредит 0% до 10 років</a></p>
+            <div class="btn-row answer__actions">
+              <CallButton>Розрахувати станцію</CallButton>
+              <FutureLink note={NOTE}>{s.more}</FutureLink>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>

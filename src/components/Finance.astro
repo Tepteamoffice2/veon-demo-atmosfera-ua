@@ -1,0 +1,45 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import { phoneFree } from "../data/site";
+---
+<Section id="finance" class="sec sec--finance on-dark" rec="W-R006">
+  <div class="wrap">
+    <span class="bus" data-line aria-hidden="true"></span>
+    <h2 class="sec-title">Як оплатити станцію</h2>
+    <p class="sec-lead">Не обов'язково платити всю суму одразу: для дому є державний кредит 0%, для бізнесу — оренда станції без авансу.</p>
+    <div class="finance" data-switch>
+      <div class="finance__switch" role="tablist" aria-label="Для кого">
+        <button type="button" role="tab" id="fin-tab-home" aria-controls="fin-home" aria-selected="true">Дім</button>
+        <button type="button" role="tab" id="fin-tab-biz" aria-controls="fin-biz" aria-selected="false">Бізнес</button>
+      </div>
+      <div class="finance__cols">
+        <article class="terms" id="fin-home" role="tabpanel" aria-labelledby="fin-tab-home">
+          <h3 class="terms__title">Для дому</h3>
+          <p class="terms__big tnum">0%</p>
+          <p class="terms__sub">Кредит на СЕС за державною програмою</p>
+          <dl class="terms__list">
+            <div><dt>Строк</dt><dd class="tnum">до 10 років</dd></div>
+            <div><dt>Сума</dt><dd class="tnum">20 000–480 000 грн</dd></div>
+            <div><dt>Банки</dt><dd>Ощадбанк, ПриватБанк, Укргазбанк</dd></div>
+          </dl>
+        </article>
+        <article class="terms" id="fin-biz" role="tabpanel" aria-labelledby="fin-tab-biz">
+          <h3 class="terms__title">Для бізнесу</h3>
+          <p class="terms__big terms__big--text">Оренда від 300 кВт</p>
+          <p class="terms__sub">Сонячна станція для підприємства в оренду</p>
+          <ul class="terms__points">
+            <li>Без авансу</li>
+            <li>Фіксований річний платіж</li>
+            <li>Знижка 5% на електроенергію</li>
+            <li>Договір на 5 років з правом викупу</li>
+          </ul>
+          <p class="terms__also">Також: кредит на СЕС для бізнесу і Net billing.</p>
+        </article>
+      </div>
+    </div>
+    <div class="btn-row sec-actions">
+      <CallButton variant="light"><span>Обговорити оплату</span><span class="btn__sep" aria-hidden="true">·</span><span class="tnum">{phoneFree.label}</span></CallButton>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import StickyCall from "../components/StickyCall.astro";
+import Home from "../components/Home.astro";
+import Business from "../components/Business.astro";
+import Storage from "../components/Storage.astro";
+import Finance from "../components/Finance.astro";
+import Process from "../components/Process.astro";
+import Trust from "../components/Trust.astro";
+import Partners from "../components/Partners.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { email, socials } from "../data/site";
+
+const title = "Сонячні станції під ключ для дому і бізнесу | Atmosfera";
+const description = "Сонячні електростанції 3 кВт – 1 МВт і накопичувачі Huawei, Kstar під ключ. Кредит 0%, оренда СЕС. Безкоштовний дзвінок: 0 800 35 26 42.";
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "#organization",
+      name: "Atmosfera",
+      alternateName: "Атмосфера",
+      legalName: "ТОВ «Атмосфера Інжиніринг»",
+      slogan: "Оператор сонячної енергетики",
+      email: email.label,
+      telephone: ["+380800352642", "+380445457104"],
+      address: { "@type": "PostalAddress", streetAddress: "Берестейський проспект, 41А", addressLocality: "Київ", postalCode: "03057", addressCountry: "UA" },
+      contactPoint: [
+        { "@type": "ContactPoint", telephone: "+380800352642", contactType: "customer service", areaServed: "UA", availableLanguage: ["uk"] },
+        { "@type": "ContactPoint", telephone: "+380445457104", contactType: "sales", areaServed: "UA" },
+      ],
+      sameAs: socials.map((s) => s.href),
+    },
+    { "@type": "WebSite", "@id": "#website", name: "Atmosfera", inLanguage: "uk", publisher: { "@id": "#organization" } },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" is:inline data-rec="W-R010" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Home />
+  <Business />
+  <Storage />
+  <Finance />
+  <Process />
+  <Trust />
+  <Partners />
+  <Contacts />
+  <StickyCall />
+  <Footer slot="footer" />
+</Base>

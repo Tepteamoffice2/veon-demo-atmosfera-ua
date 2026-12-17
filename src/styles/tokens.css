@@ -1,0 +1,105 @@
+/* Hallmark · shape: one-line schematic (bus column + branch terminals) · genre: modern-minimal · theme: custom · job: hire · idea: "Червона лінія логотипа від сонця до розетки: головна — однолінійна схема енергосистеми, що закінчується номером 0 800" · vibe: "інженерно, спокійно, малинова лінія крізь сторінку"
+ * paper: #F2F2EE · accent: #C02444 · display: Finlandica Headline · body: Akt · hero: H1 зліва, однолінійна схема справа, розвилка на дві клеми «Для дому / Для бізнесу» на всю ширину · nav: біла шапка з якорями і номером · footer: білий компактний · surface: absolute #FFFFFF for density shifts and ink on crimson · imagery: client photos (storage 4:5, business 16:9) · signature: лінія з логотипа веде до номера телефону
+ * axes: light/grotesk-heavy/chromatic-crimson · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · waive 7b · concept.md section 5 sets surface #FFFFFF and white text on crimson #C02444 (5.87:1) · client approved palette keeps white surfaces for density changes and button ink on the logo crimson */
+/* Hallmark · waive 39b · concept.md design system: buttons 56 main and 48 secondary, touch targets for a phone-first call action · the single target action is a phone call made on a phone, so the main control keeps the 56px height from the approved concept */
+/* Hallmark · waive 59 · sections are full-bleed colour fields (concrete, white, night, crimson) joined by one continuous bus line · spacing lives inside each field via section-y 64 to 136px; a gap between fields would cut the conductor line */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V (no client photos in quality), the schematic line, nodes and type scale carry the visual instead of stock or renders */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+@font-face {
+  font-family: "Finlandica Headline";
+  src: url("../assets/fonts/finlandica-headline-cyrillic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Finlandica Headline";
+  src: url("../assets/fonts/finlandica-headline-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Akt";
+  src: url("../assets/fonts/akt-cyrillic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Akt";
+  src: url("../assets/fonts/akt-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric-matched fallbacks: keep line breaks close while the woff2 loads. */
+@font-face { font-family: "Finlandica Fallback"; src: local("Arial Narrow"), local("Arial"); size-adjust: 92%; ascent-override: 98%; descent-override: 24%; }
+@font-face { font-family: "Akt Fallback"; src: local("Arial"); size-adjust: 100%; ascent-override: 94%; descent-override: 24%; }
+
+:root {
+  /* Colors (concept §8, design system) */
+  --color-bg: #F2F2EE;          /* бетон даху */
+  --color-surface: #FFFFFF;
+  --color-text: #1B1418;
+  --color-muted: #5D5458;
+  --color-accent: #C02444;      /* малиновий логотипа: лінія, головна кнопка, поле finance */
+  --color-accent-hover: #9E1B38;
+  --color-accent-ink: #FFFFFF;
+  --color-night: #3A0E1A;       /* storage */
+  --color-night-soft: #F4C9D1;  /* лінія і другорядний текст на «ночі» */
+  --color-hairline: #D9D6D0;
+  --color-night-rule: rgb(244 201 209 / .35);  /* #F4C9D1 rules inside storage */
+  --color-accent-rule: rgb(255 255 255 / .45); /* white rules inside finance */
+  --color-border: #1B1418;
+
+  /* Type */
+  --font-display: "Finlandica Headline", "Finlandica Fallback", "Arial Narrow", sans-serif;
+  --font-body: "Akt", "Akt Fallback", Arial, sans-serif;
+  --fs-16: 1rem;
+  --fs-20: clamp(1.125rem, 1.07rem + .22vw, 1.25rem);
+  --fs-25: clamp(1.25rem, 1.15rem + .45vw, 1.5625rem);
+  --fs-39: clamp(1.5625rem, 1.3rem + 1.15vw, 2.4375rem);
+  --fs-61: clamp(2rem, 1.45rem + 2.4vw, 3.8125rem);
+  --fs-96: clamp(2.5rem, 1.55rem + 4.1vw, 6rem);
+  --fs-h1: clamp(2.25rem, 1.14rem + 4.57vw, 4.75rem); /* 36 → 76: the 75-character H1 fits 4–5 lines above the fold */
+  --lh-tight: 1.04;
+  --lh-head: 1.1;
+  --lh-body: 1.55;
+
+  /* Space: rhythm 8 */
+  --s-8: .5rem;
+  --s-16: 1rem;
+  --s-24: 1.5rem;
+  --s-40: 2.5rem;
+  --s-64: 4rem;
+  --s-104: 6.5rem;
+  --s-168: 10.5rem;
+  --space: clamp(1.25rem, .9rem + 1.5vw, 2rem);         /* поля 20 → 32 */
+  --section-y: clamp(4rem, 2.6rem + 6vw, 8.5rem);        /* 64 → 136 */
+  --container: 1280px;
+  --gap: clamp(1rem, .7rem + 1.2vw, 1.5rem);
+  --bus: clamp(1.25rem, -.4rem + 6.4vw, 5.25rem);        /* колонка-шина 20 → 84 */
+
+  /* Line */
+  --line-w: 2px;
+  --node: 12px;
+
+  /* Shape */
+  --radius: 4px;
+  --btn-h: 56px;
+  --btn-h-sm: 48px;
+  --header-h: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+}
+@media (max-width: 767.98px) {
+  :root { --header-h: 56px; }
+}

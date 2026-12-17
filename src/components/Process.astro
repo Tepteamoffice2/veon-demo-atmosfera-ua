@@ -1,0 +1,27 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { NOTE } from "../data/site";
+---
+<Section id="process" class="sec sec--process">
+  <div class="wrap">
+    <span class="bus" data-line aria-hidden="true"></span>
+    <h2 class="sec-title process__title">Проєктуємо — монтуємо — обслуговуємо</h2>
+    <ol class="steps">
+      <li class="step">
+        <p class="step__word">Проєктуємо</p>
+        <p>Готуємо проєкт станції під ваш будинок чи підприємство: потужність, обладнання, схему підключення.</p>
+      </li>
+      <li class="step step--key">
+        <p class="step__word">Монтуємо</p>
+        <p class="step__big"><span class="step__approx">≈</span>30 днів</p>
+        <p>Стільки тривав монтаж станції на 256 кВт — приклад із програми оренди.</p>
+      </li>
+      <li class="step">
+        <p class="step__word">Обслуговуємо</p>
+        <p>Сервісне обслуговування станцій для дому й бізнесу після запуску.</p>
+        <FutureLink note={NOTE}>Сервіс</FutureLink>
+      </li>
+    </ol>
+  </div>
+</Section>
